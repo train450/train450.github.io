@@ -130,13 +130,13 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
       <div class="tile"><b id="t-on">–</b><span>탑승</span></div>
       <div class="tile"><b id="t-left">–</b><span>남은 자리</span></div>
       <div class="tile"><b>450</b><span>만석이면 출발</span></div>
-      <div class="tile"><b id="t-coal">–</b><span>미리 실린 석탄</span></div>
+      <div class="tile"><b id="t-coal">–</b><span>실린 석탄</span></div>
     </div>
   </section>
 
   <section aria-label="호차별 좌석">
     <h2>호차별 좌석과 석탄</h2>
-    <p class="sub">불 켜진 창문이 탄 자리입니다. 석탄은 첫 미션에 쓰이고, 승객이 댓글로 <span class="nb">"준비 완료"</span>를 남기면 그 호차에 1개 실립니다.</p>
+    <p class="sub">불 켜진 창문이 탄 자리입니다. 석탄은 첫 미션에 쓰이고, 승객이 댓글로 <span class="nb">"준비 완료"</span>를 남기면 그 호차에 1개 실립니다. 하루에 한 번, 매일 받을 수 있습니다.</p>
     <p class="tap">👆 호차를 누르면 탑승자가 보입니다</p>
     <div class="cars" id="cars" style="margin-top:10px"></div>
   </section>
@@ -192,7 +192,7 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
     if (chips.children.length) { box.appendChild(el("p", "note", "옆자리")); box.appendChild(chips); }
     var free = neighbors(s.n).filter(function (x) { return !x.id; });
     box.appendChild(el("p", null, free.length ? "옆자리가 비어 있습니다. 친구에게 " + free.map(function (x) { return x.n + "번"; }).join("이나 ") + "을 알려 주세요." : "양옆이 모두 찼습니다."));
-    if (READY[s.id.toLowerCase()]) { var cc = el("span", "coal", "준비 완료 · " + car(s.n) + "호차에 석탄 1개를 실었습니다"); box.appendChild(cc); }
+    if (READY[s.id.toLowerCase()]) { var cc = el("span", "coal", "준비 완료 " + READY[s.id.toLowerCase()] + "일 · " + car(s.n) + "호차에 석탄 " + READY[s.id.toLowerCase()] + "개를 실었습니다"); box.appendChild(cc); }
     box.appendChild(el("p", "note", car(s.n) + "호차에 실린 석탄 " + (COAL[car(s.n)] || 0) + "개"));
     box.appendChild(el("p", "note", "팔로우해야 탑승이 확정됩니다."));
     box.appendChild(boardBtn("미션 확인하러 가기"));
@@ -271,7 +271,7 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
         else {
           var here = SEATS.filter(function (s) { return car(s.n) === c; });
           if (!here.length) d.appendChild(el("div", "line", "아직 아무도 타지 않았습니다. " + a + "~" + (a + PER - 1) + "번이 모두 비어 있습니다."));
-          here.forEach(function (s) { var l = el("div", "line"); l.appendChild(el("b", null, s.n + "번")); l.appendChild(document.createTextNode("@" + s.id + " ")); if (READY[s.id.toLowerCase()]) l.appendChild(el("span", "coal", "+1")); d.appendChild(l); });
+          here.forEach(function (s) { var l = el("div", "line"); l.appendChild(el("b", null, s.n + "번")); l.appendChild(document.createTextNode("@" + s.id + " ")); if (READY[s.id.toLowerCase()]) l.appendChild(el("span", "coal", "+" + READY[s.id.toLowerCase()])); d.appendChild(l); });
           if (here.length) d.appendChild(el("div", "line", "남은 자리 " + (PER - here.length) + "석 · 실린 석탄 " + (COAL[c] || 0) + "개"));
         }
         wrap.appendChild(d);
@@ -286,13 +286,13 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
     C4 = Math.max(0, parseInt(data.car4, 10) || 0);
     if (/^https:\/\/www\.instagram\.com\/train_450\//.test(data.reel || "")) REEL = data.reel;
     READY = {}; COAL = {}; var coalAll = 0;
-    (data.ready || []).forEach(function (id) { READY[String(id).toLowerCase()] = 1; });
-    SEATS.forEach(function (s) { if (READY[s.id.toLowerCase()]) { COAL[car(s.n)] = (COAL[car(s.n)] || 0) + 1; coalAll++; } });
+    (data.ready || []).forEach(function (id) { var k = String(id).toLowerCase(); READY[k] = (READY[k] || 0) + 1; });   /* 같은 아이디가 여러 번 = 출석한 날 수 */
+    SEATS.forEach(function (s) { var r = READY[s.id.toLowerCase()] || 0; if (r) { COAL[car(s.n)] = (COAL[car(s.n)] || 0) + r; coalAll += r; } });
     $("t-coal").textContent = coalAll;
     $("t-on").textContent = SEATS.length; $("t-left").textContent = TOTAL - SEATS.length;
     var ul = $("roster"); ul.textContent = "";
     SEATS.forEach(function (s) {
-      var li = el("li"); li.appendChild(el("span", "n", s.n + "번")); li.appendChild(el("span", "id", "@" + s.id)); var cc = el("span", "c", car(s.n) + "호차"); if (READY[s.id.toLowerCase()]) cc.appendChild(el("span", "coal", "+1")); li.appendChild(cc); ul.appendChild(li);
+      var li = el("li"); li.appendChild(el("span", "n", s.n + "번")); li.appendChild(el("span", "id", "@" + s.id)); var cc = el("span", "c", car(s.n) + "호차"); if (READY[s.id.toLowerCase()]) cc.appendChild(el("span", "coal", "+" + READY[s.id.toLowerCase()])); li.appendChild(cc); ul.appendChild(li);
     });
     if (!SEATS.length) ul.appendChild(el("li", null, "아직 아무도 타지 않았습니다."));
     $("stamp").textContent = data.updated ? data.updated + " 기준 명단입니다. 그 뒤에 탄 승객은 다음 갱신 때 올라옵니다." : "";
