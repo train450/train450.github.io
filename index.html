@@ -153,7 +153,6 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
       <li>답글로 내 자리를 알려 드립니다. 찬 번호면 가장 가까운 빈 번호로 모십니다.</li>
       <li>팔로우해야 탑승이 확정됩니다.</li>
     </ol>
-    <p class="warn">151~200번 표는 팔지 않습니다.</p>
     <a class="insta" href="https://www.instagram.com/train_450/">@train_450 릴스로 가기</a>
     <p class="stamp" id="stamp"></p>
   </section>
@@ -202,7 +201,7 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
   function showNumber(n) {
     var box = el("div", "ticket");
     if (n < 1 || n > 500) { box.className = "ticket none"; box.appendChild(el("p", null, "좌석은 1번부터 500번까지입니다.")); return box; }
-    if (!sold(n)) { box.className = "ticket none"; box.appendChild(el("div", "seat", n + "번")); box.appendChild(el("p", null, "151~200번 표는 팔지 않습니다.")); return box; }
+    if (!sold(n)) { box.className = "ticket none"; box.appendChild(el("div", "seat", n + "번")); box.appendChild(el("p", null, "일반 승차권으로 선택할 수 없는 좌석입니다.")); return box; }
     if (BY_N[n]) return showSeat(BY_N[n]);
     MINE = null; OPEN = car(n);
     box.appendChild(el("div", "who", "빈자리"));
@@ -235,7 +234,6 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
         box.appendChild(el("div", "who", "@" + q));
         box.appendChild(el("p", null, "명단에 없는 아이디입니다."));
         box.appendChild(el("p", "note", "방금 댓글을 남기셨다면 명단에 올라오기까지 시간이 걸립니다. 댓글에 달린 답글에서 먼저 자리를 확인할 수 있습니다."));
-        box.appendChild(el("p", "note", "151~200번을 쓰셨다면 좌석 대신 안내 답글을 받으셨을 겁니다."));
         box.appendChild(el("p", null, "아직 안 타셨다면 릴스에 댓글로 좌석 번호 하나를 남겨 주세요."));
         box.appendChild(boardBtn("릴스에서 자리 잡기"));
       }
@@ -258,16 +256,16 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
         wins.appendChild(w);
       }
       row.appendChild(wins);
-      var cntBox = el("div", "cnt"); cntBox.appendChild(el("span", null, closed ? "미판매" : cnt + " / " + PER));
+      var cntBox = el("div", "cnt"); cntBox.appendChild(el("span", null, closed ? "—" : cnt + " / " + PER));
       if (!closed) cntBox.appendChild(el("span", "coal" + (COAL[c] ? "" : " zero"), String(COAL[c] || 0)));
       row.appendChild(cntBox);
       row.setAttribute("aria-expanded", OPEN === c ? "true" : "false");
-      row.setAttribute("aria-label", c + "호차, " + (closed ? "표를 팔지 않습니다" : cnt + "명 탑승, 석탄 " + (COAL[c] || 0) + "개"));
+      row.setAttribute("aria-label", c + "호차, " + (closed ? "일반 승차권으로 선택할 수 없는 좌석입니다" : cnt + "명 탑승, 석탄 " + (COAL[c] || 0) + "개"));
       row.addEventListener("click", function () { OPEN = OPEN === c ? null : c; drawCars(); });
       wrap.appendChild(row);
       if (OPEN === c) {
         var d = el("div", "detail");
-        if (closed) d.appendChild(el("div", "line", "이 칸의 표는 팔지 않습니다."));
+        if (closed) d.appendChild(el("div", "line", "일반 승차권으로 선택할 수 없는 좌석입니다."));
         else {
           var here = SEATS.filter(function (s) { return car(s.n) === c; });
           if (!here.length) d.appendChild(el("div", "line", "아직 아무도 타지 않았습니다. " + a + "~" + (a + PER - 1) + "번이 모두 비어 있습니다."));
