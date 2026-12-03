@@ -149,7 +149,7 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
   <section class="how" aria-label="타는 방법">
     <h2>타는 방법</h2>
     <ol>
-      <li>인스타그램 <b>@train_450</b> 릴스에 좌석 번호 하나를 댓글로 남깁니다.</li>
+      <li>인스타그램 <b>@train_450</b> 릴스에 댓글을 남깁니다. 번호를 쓰면 그 번호 자리, <span class="nb">"3호차"</span>처럼 호차만 쓰면 그 호차 안에서 번호가 무작위로 정해집니다.</li>
       <li>답글로 내 자리를 알려 드립니다. 찬 번호나 찬 호차면 가장 가까운 빈 번호로 모십니다.</li>
       <li>첫 운행은 호차마다 10명, 모두 90석이 차면 출발합니다.</li>
       <li>팔로우해야 탑승이 확정됩니다.</li>
@@ -210,7 +210,7 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
     var seat = el("div", "seat", n + "번"); seat.appendChild(el("small", null, car(n) + "호차")); box.appendChild(seat);
     var inCar = SEATS.filter(function (s) { return car(s.n) === car(n); }).length;
     if (inCar >= CAP) {
-      box.appendChild(el("p", null, car(n) + "호차는 열 분이 다 타셨습니다. 다른 호차의 번호를 골라 주세요."));
+      box.appendChild(el("p", null, car(n) + "호차는 열 분이 다 타셨습니다. 다른 호차를 골라 주세요."));
       box.appendChild(boardBtn("다른 번호로 타러 가기"));
       return box;
     }
@@ -243,7 +243,7 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
         box.appendChild(el("div", "who", "@" + q));
         box.appendChild(el("p", null, "명단에 없는 아이디입니다."));
         box.appendChild(el("p", "note", "방금 댓글을 남기셨다면 명단에 올라오기까지 시간이 걸립니다. 댓글에 달린 답글에서 먼저 자리를 확인할 수 있습니다."));
-        box.appendChild(el("p", null, "아직 안 타셨다면 릴스에 댓글로 좌석 번호 하나를 남겨 주세요."));
+        box.appendChild(el("p", null, "아직 안 타셨다면 릴스에 댓글로 좌석 번호나 호차(예: 3호차)를 남겨 주세요."));
         box.appendChild(boardBtn("릴스에서 자리 잡기"));
       }
     }
