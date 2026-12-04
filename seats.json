@@ -1,1 +1,31 @@
-{"updated":"12월 4일 오전 9시 18분","reel":"https://www.instagram.com/train_450/reel/Dge4a6MCzfO/","car4":1,"ready":["bb_bobbobdilala","bb_bobbobdilala","bb_bobbobdilala","bb_bobbobdilala","eunnu_e","eunnu_e","nev2renouggh","ghkdlxld__00","ghkdlxld__00","hyunsss_s2","hyunsss_s2","hyunsss_s2","yeon_.1013","xmd_n4s"],"seats":[{"n":1,"id":"munmu.n2727"},{"n":2,"id":"yxevdn"},{"n":3,"id":"hyunsss_s2"},{"n":4,"id":"xmd_n4s"},{"n":5,"id":"kim._.sy.13"},{"n":6,"id":"myonnbyon"},{"n":50,"id":"eunnu_e"},{"n":61,"id":"ghkdlxld__00"},{"n":77,"id":"hyukchan_magic"},{"n":83,"id":"giddy_nowoes"},{"n":100,"id":"ss__hyung"},{"n":111,"id":"itisrighttime"},{"n":113,"id":"yeon_.1013"},{"n":114,"id":"mmeewwiii"},{"n":118,"id":"yaaaaaaaaah_.0"},{"n":202,"id":"bb_bobbobdilala"},{"n":222,"id":"cfdceunny_2"},{"n":238,"id":"omelascarpe"},{"n":349,"id":"t.h._.820"},{"n":395,"id":"nev2renouggh"},{"n":396,"id":"esunox"},{"n":413,"id":"xe.ums"},{"n":467,"id":"zzerxo_"}]}
+{
+ "updated": "12월 4일 오전 11시",
+ "reel": "https://www.instagram.com/train_450/reel/Dge4a6MCzfO/",
+ "car4": 1,
+ "ready": ["bb_bobbobdilala", "bb_bobbobdilala", "bb_bobbobdilala", "bb_bobbobdilala", "eunnu_e", "eunnu_e", "nev2renouggh", "ghkdlxld__00", "ghkdlxld__00", "ghkdlxld__00", "hyunsss_s2", "hyunsss_s2", "hyunsss_s2", "yeon_.1013", "xmd_n4s"],
+ "seats": [
+  {"n": 1, "id": "munmu.n2727"},
+  {"n": 2, "id": "yxevdn"},
+  {"n": 3, "id": "hyunsss_s2"},
+  {"n": 4, "id": "xmd_n4s"},
+  {"n": 5, "id": "kim._.sy.13"},
+  {"n": 6, "id": "myonnbyon"},
+  {"n": 50, "id": "eunnu_e"},
+  {"n": 61, "id": "ghkdlxld__00"},
+  {"n": 77, "id": "hyukchan_magic"},
+  {"n": 83, "id": "giddy_nowoes"},
+  {"n": 100, "id": "ss__hyung"},
+  {"n": 111, "id": "itisrighttime"},
+  {"n": 113, "id": "yeon_.1013"},
+  {"n": 114, "id": "mmeewwiii"},
+  {"n": 118, "id": "yaaaaaaaaah_.0"},
+  {"n": 202, "id": "bb_bobbobdilala"},
+  {"n": 222, "id": "cfdceunny_2"},
+  {"n": 238, "id": "omelascarpe"},
+  {"n": 349, "id": "t.h._.820"},
+  {"n": 395, "id": "nev2renouggh"},
+  {"n": 396, "id": "esunox"},
+  {"n": 413, "id": "xe.ums"},
+  {"n": 467, "id": "zzerxo_"}
+ ]
+}
