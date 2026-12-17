@@ -1,0 +1,187 @@
+{
+ "closed": {
+  "2": "석탄이 가장 적어 12월 16일에 두고 간 호차입니다.",
+  "9": "석탄이 가장 적어 12월 16일에 두고 간 호차입니다.",
+  "3": "12월 17일, 레버로 버려진 호차입니다."
+ },
+ "cab": [
+  "hyunsss_s2",
+  "bb_bobbobdilala",
+  "esunox",
+  "dxn_y.8",
+  "myonnbyon"
+ ],
+ "cabSize": 10,
+ "cabNote": "다섯 자리는 석탄을 가장 많이 모은 승객이 앉았습니다. 남은 다섯 자리의 후보는 터널에서 결정됩니다.",
+ "coalcar": [
+  "ghkdlxld__00",
+  "ililili._.ra"
+ ],
+ "notice": {
+  "title": "지금 할 일 · 터널",
+  "lines": [
+   "릴스 댓글에 '왼쪽' 또는 '오른쪽'을 남겨 주세요. 승객이 아니어도 고를 수 있습니다.",
+   "열차는 사람이 더 적게 모인 터널로 갑니다. 그 터널을 고른 승객이 기관실 후보가 됩니다.",
+   "마감은 12월 18일 저녁 6시입니다."
+  ],
+  "button": "터널 고르러 가기"
+ },
+ "off": {
+  "eu.n5e_": {
+   "n": 51,
+   "why": "follow"
+  },
+  "nanunya_taewoo": {
+   "n": 465,
+   "why": "follow"
+  },
+  "yxevdn": {
+   "n": 2,
+   "why": "follow"
+  },
+  "kim._.sy.13": {
+   "n": 5,
+   "why": "follow"
+  },
+  "__do.yul": {
+   "n": 69,
+   "why": "follow"
+  },
+  "hyukchan_magic": {
+   "n": 77,
+   "why": "follow"
+  },
+  "abcchocolette": {
+   "n": 84,
+   "why": "follow"
+  },
+  "itisrighttime": {
+   "n": 111,
+   "why": "follow"
+  },
+  "yaaaaaaaaah_.0": {
+   "n": 118,
+   "why": "follow"
+  },
+  "ss.0n__": {
+   "n": 201,
+   "why": "follow"
+  },
+  "jn.sxc": {
+   "n": 312,
+   "why": "follow"
+  },
+  "k.j_1307": {
+   "n": 318,
+   "why": "follow"
+  },
+  "nev2renouggh": {
+   "n": 395,
+   "why": "follow"
+  },
+  "xe.ums": {
+   "n": 413,
+   "why": "follow"
+  },
+  "juni56686": {
+   "n": 418,
+   "why": "follow"
+  },
+  "sweetyumm80": {
+   "n": 469,
+   "why": "follow"
+  },
+  "djskdkd000": {
+   "n": 470,
+   "why": "follow"
+  },
+  "kim_rako_05": {
+   "n": 51,
+   "why": "car"
+  },
+  "hyeonjin5634": {
+   "n": 52,
+   "why": "car"
+  },
+  "syoung0720": {
+   "n": 53,
+   "why": "car"
+  },
+  "sunday_seoul_blues": {
+   "n": 54,
+   "why": "car"
+  },
+  "yu.6xn1": {
+   "n": 69,
+   "why": "car"
+  },
+  "giddy_nowoes": {
+   "n": 83,
+   "why": "car"
+  },
+  "ss__hyung": {
+   "n": 100,
+   "why": "car"
+  },
+  "kimhwan0722": {
+   "n": 410,
+   "why": "car"
+  },
+  "gimseungtae2859": {
+   "n": 411,
+   "why": "car"
+  },
+  "1iuxeo": {
+   "n": 412,
+   "why": "car"
+  },
+  "xllllaelllu": {
+   "n": 414,
+   "why": "car"
+  },
+  "bagjiseong297": {
+   "n": 415,
+   "why": "car"
+  },
+  "j._hyxn9": {
+   "n": 416,
+   "why": "car"
+  },
+  "dbtjd.aowlr": {
+   "n": 417,
+   "why": "car"
+  },
+  "min_xexse": {
+   "n": 101,
+   "why": "car"
+  },
+  "sucan4384": {
+   "n": 102,
+   "why": "car"
+  },
+  "ihanseo872": {
+   "n": 103,
+   "why": "car"
+  },
+  "yullllll0602": {
+   "n": 104,
+   "why": "car"
+  },
+  "yul_onedoor": {
+   "n": 107,
+   "why": "car"
+  },
+  "yeon_.1013": {
+   "n": 113,
+   "why": "car"
+  },
+  "mmeewwiii": {
+   "n": 114,
+   "why": "car"
+  },
+  "150707sieun": {
+   "n": 120,
+   "why": "car"
+  }
+ }
+}
