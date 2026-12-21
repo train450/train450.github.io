@@ -2,29 +2,37 @@
  "closed": {
   "2": "석탄이 가장 적어 12월 16일에 두고 간 호차입니다.",
   "9": "석탄이 가장 적어 12월 16일에 두고 간 호차입니다.",
-  "3": "12월 17일, 레버로 버려진 호차입니다."
+  "3": "12월 17일, 레버로 버려진 호차입니다.",
+  "1": "12월 21일, 기관실만 남기고 떼어 낸 호차입니다.",
+  "5": "12월 21일, 기관실만 남기고 떼어 낸 호차입니다.",
+  "6": "12월 21일, 기관실만 남기고 떼어 낸 호차입니다.",
+  "7": "12월 21일, 기관실만 남기고 떼어 낸 호차입니다.",
+  "8": "12월 21일, 기관실만 남기고 떼어 낸 호차입니다.",
+  "10": "12월 21일, 기관실만 남기고 떼어 낸 호차입니다."
  },
  "cab": [
   "hyunsss_s2",
   "bb_bobbobdilala",
   "esunox",
   "dxn_y.8",
-  "myonnbyon"
+  "myonnbyon",
+  "seo.zeo",
+  "joolovely319",
+  "y.aoz2",
+  "slowmode.s",
+  "leegyu_yeol"
  ],
  "cabSize": 10,
- "cabNote": "다섯 자리는 석탄을 가장 많이 모은 승객이 앉았습니다. 남은 다섯 자리의 후보는 터널에서 결정됩니다.",
- "coalcar": [
-  "ghkdlxld__00",
-  "ililili._.ra"
- ],
+ "cabNote": "다섯 자리는 석탄을 가장 많이 모은 승객, 다섯 자리는 왼쪽 터널을 고른 승객이 앉았습니다. 시동 암호를 가장 먼저 푸는 한 명이 이 열차를 몹니다.",
+ "coalcar": [],
  "notice": {
-  "title": "지금 할 일 · 터널",
+  "title": "지금 할 일 · 시동 암호",
   "lines": [
-   "릴스 댓글에 '왼쪽' 또는 '오른쪽'을 남겨 주세요. 승객이 아니어도 고를 수 있습니다.",
-   "열차는 사람이 더 적게 모인 터널로 갑니다. 그 터널을 고른 승객이 기관실 후보가 됩니다.",
-   "마감은 12월 18일 저녁 6시입니다."
+   "기관실 시동 장치가 잠겨 있습니다. 암호는 숫자 4자리, 답은 릴스 영상 안에 있습니다.",
+   "기관실 승객 10명만 답할 수 있습니다. 릴스 댓글에 숫자 4자리, 한 사람 2번.",
+   "내린 승객과 구경꾼은 댓글로 추리를 도울 수 있습니다."
   ],
-  "button": "터널 고르러 가기"
+  "button": "암호 풀러 가기"
  },
  "off": {
   "eu.n5e_": {
@@ -182,6 +190,186 @@
   "150707sieun": {
    "n": 120,
    "why": "car"
+  },
+  "munmu.n2727": {
+   "n": 1,
+   "why": "final"
+  },
+  "m0ns_.13": {
+   "n": 4,
+   "why": "final"
+  },
+  "an._.on_": {
+   "n": 10,
+   "why": "final"
+  },
+  "keyso1029": {
+   "n": 26,
+   "why": "final"
+  },
+  "ha__eun__10": {
+   "n": 36,
+   "why": "final"
+  },
+  "eunnu_e": {
+   "n": 50,
+   "why": "final"
+  },
+  "ghkdlxld__00": {
+   "n": 61,
+   "why": "final"
+  },
+  "xeand.12": {
+   "n": 207,
+   "why": "final"
+  },
+  "x0_hxn": {
+   "n": 212,
+   "why": "final"
+  },
+  "cfdceunny_2": {
+   "n": 222,
+   "why": "final"
+  },
+  "kangminseo0323": {
+   "n": 232,
+   "why": "final"
+  },
+  "omelascarpe": {
+   "n": 238,
+   "why": "final"
+  },
+  "nakyoung123": {
+   "n": 242,
+   "why": "final"
+  },
+  "miung_1218": {
+   "n": 251,
+   "why": "final"
+  },
+  "gaccfzz1": {
+   "n": 257,
+   "why": "final"
+  },
+  "so2og_": {
+   "n": 265,
+   "why": "final"
+  },
+  "l0ck.eh": {
+   "n": 272,
+   "why": "final"
+  },
+  "gimbaecu7": {
+   "n": 282,
+   "why": "final"
+  },
+  "caejaesig3": {
+   "n": 283,
+   "why": "final"
+  },
+  "js_218_": {
+   "n": 284,
+   "why": "final"
+  },
+  "taevi_01": {
+   "n": 299,
+   "why": "final"
+  },
+  "j.au_n": {
+   "n": 300,
+   "why": "final"
+  },
+  "67simuiwje8": {
+   "n": 307,
+   "why": "final"
+  },
+  "eunsole_": {
+   "n": 310,
+   "why": "final"
+  },
+  "pineapple67777": {
+   "n": 331,
+   "why": "final"
+  },
+  "skdbf_o.8": {
+   "n": 342,
+   "why": "final"
+  },
+  "ui._.jy424": {
+   "n": 346,
+   "why": "final"
+  },
+  "t.h._.820": {
+   "n": 349,
+   "why": "final"
+  },
+  "liszt_s.178": {
+   "n": 350,
+   "why": "final"
+  },
+  "lukjun0819": {
+   "n": 351,
+   "why": "final"
+  },
+  "sosfromthishell": {
+   "n": 352,
+   "why": "final"
+  },
+  "kim_ji.hwan": {
+   "n": 364,
+   "why": "final"
+  },
+  "tndlx_": {
+   "n": 373,
+   "why": "final"
+  },
+  "kyungvely_96": {
+   "n": 374,
+   "why": "final"
+  },
+  "t.g_a62": {
+   "n": 395,
+   "why": "final"
+  },
+  "kxxvin83": {
+   "n": 400,
+   "why": "final"
+  },
+  "ililili._.ra": {
+   "n": 444,
+   "why": "final"
+  },
+  "apnalgamgamgupilgang": {
+   "n": 452,
+   "why": "final"
+  },
+  "b._.l0758": {
+   "n": 465,
+   "why": "final"
+  },
+  "mrj130279": {
+   "n": 466,
+   "why": "final"
+  },
+  "zzerxo_": {
+   "n": 467,
+   "why": "final"
+  },
+  "jun._.w925": {
+   "n": 468,
+   "why": "final"
+  },
+  "l_y__14": {
+   "n": 471,
+   "why": "final"
+  },
+  "sorry_boa": {
+   "n": 472,
+   "why": "final"
+  },
+  "928.films": {
+   "n": 476,
+   "why": "final"
   }
  }
 }
