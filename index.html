@@ -371,6 +371,7 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
   function loadStage() {
     return fetch("stage.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) {
       ["closed", "cab", "cabSize", "cabNote", "coalcar", "off", "notice", "train", "phase", "history", "hall", "car4"].forEach(function (k) { if (j && j[k] != null) ST[k] = j[k]; });
+      if (j && +j.cap > 0) { CAP = +j.cap; TOTAL = CAP * 9; }
       CAB = {}; ST.cab.forEach(function (u) { CAB[String(u).toLowerCase()] = 1; }); CC = {}; ST.coalcar.forEach(function (u) { CC[String(u).toLowerCase()] = 1; });
     });
   }
