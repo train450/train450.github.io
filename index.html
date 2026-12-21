@@ -124,8 +124,8 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
 <body>
 <main>
   <header>
-    <div class="series">댓글열차 · 1호 열차</div>
-    <div class="ep">좌석 조회 · 운행 중</div>
+    <div class="series" id="series">댓글열차</div>
+    <div class="ep" id="ep">좌석 조회</div>
     <h1>내 자리, <em>여기 있습니다</em></h1>
     <p>아이디를 넣으면 좌석 번호와 호차를 알려 드립니다.</p>
   </header>
@@ -144,10 +144,10 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
   <section aria-label="열차 현황">
     <h2>지금 열차</h2>
     <div class="board">
-      <div class="tile"><b id="t-on">–</b><span>남은 승객</span></div>
-      <div class="tile"><b id="t-cab">–</b><span>기관실</span></div>
-      <div class="tile"><b id="t-gone">–</b><span>폐쇄된 호차</span></div>
-      <div class="tile"><b id="t-off">–</b><span>내린 승객</span></div>
+      <div class="tile"><b id="t-on">–</b><span id="l-on">남은 승객</span></div>
+      <div class="tile"><b id="t-cab">–</b><span id="l-cab">기관실</span></div>
+      <div class="tile"><b id="t-gone">–</b><span id="l-gone">폐쇄된 호차</span></div>
+      <div class="tile"><b id="t-off">–</b><span id="l-off">내린 승객</span></div>
     </div>
   </section>
 
@@ -161,7 +161,7 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
 
   <section aria-label="호차별 좌석">
     <h2>호차별 좌석</h2>
-    <p class="sub">불 켜진 창문이 지금 타 있는 자리입니다. 빗금 친 호차는 두고 간 호차라 폐쇄됐습니다. 기관실로 옮긴 승객은 기관실에 표시합니다.</p>
+    <p class="sub" id="carsub"></p>
     <p class="tap">👆 호차를 누르면 탑승자가 보입니다</p>
     <div class="cars" id="cars" style="margin-top:10px"></div>
     <div class="coalrow" id="coalrow" style="margin-top:10px" hidden></div>
@@ -173,13 +173,9 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
   </section>
 
   <section class="how" aria-label="안내">
-    <h2>지금까지</h2>
-    <ol>
-      <li>90석이 모두 차서 12월 15일에 출발했습니다. 예매는 끝났습니다.</li>
-      <li>석탄 전쟁에서 석탄이 가장 적은 2호차와 9호차를 두고 갔습니다. 호차마다 응원왕 한 명은 석탄차로 옮겨 탔습니다.</li>
-      <li>석탄 1등 승객이 레버를 당겨 3호차를 버렸습니다.</li>
-      <li>기관실은 열 자리입니다. 다섯 자리는 석탄을 가장 많이 모은 승객이 앉았습니다.</li>
-    </ol>
+    <h2 id="howh">안내</h2>
+    <ol id="howl"></ol>
+    <div id="hall" hidden></div>
     <a class="insta" href="https://www.instagram.com/train_450/">@train_450 릴스로 가기</a>
     <p class="stamp" id="stamp"></p>
   </section>
@@ -190,7 +186,7 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
   var CAP = 10, TOTAL = 90, PER = 50;   /* 첫 운행: 호차당 10명, 90석 */
   var SEATS = [], BY_N = {}, MINE = null, OPEN = null, C4 = 0;
   var READY = {}, COAL = {}, REEL = "https://www.instagram.com/train_450/reels/";
-  var ST = { closed: {}, cab: [], cabSize: 10, coalcar: [], off: {}, notice: null }, CAB = {}, CC = {};   /* stage.json: 폐쇄 호차 · 기관실 · 석탄차 · 내린 승객 */
+  var ST = { closed: {}, cab: [], cabSize: 10, coalcar: [], off: {}, notice: null, train: "", phase: "running", history: [], hall: [], car4: "" }, CAB = {}, CC = {};   /* stage.json: 폐쇄 호차 · 기관실 · 석탄차 · 내린 승객 */
   function place(s) { var k = s.id.toLowerCase(); return CAB[k] ? "기관실" : CC[k] ? "석탄차" : car(s.n) + "호차"; }
   function inCar(s) { var k = s.id.toLowerCase(); return !CAB[k] && !CC[k]; }
   function boardBtn(label) { var a = el("a", "board-btn", label); a.href = REEL; a.rel = "noopener"; return a; }
@@ -236,10 +232,12 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
     return box;
   }
 
+  function BOOK() { return ST.phase === "booking"; }
+  function C4TXT() { return ST.car4 || "일반 승차권으로 선택할 수 없는 좌석입니다."; }
   function showNumber(n) {
     var box = el("div", "ticket");
     if (n < 1 || n > 500) { box.className = "ticket none"; box.appendChild(el("p", null, "좌석은 1번부터 500번까지입니다.")); return box; }
-    if (!sold(n)) { box.className = "ticket none"; box.appendChild(el("div", "seat", n + "번")); box.appendChild(el("p", null, "일반 승차권으로 선택할 수 없는 좌석입니다.")); return box; }
+    if (!sold(n)) { box.className = "ticket none"; box.appendChild(el("div", "seat", n + "번")); box.appendChild(el("p", null, C4TXT())); return box; }
     if (BY_N[n]) return showSeat(BY_N[n]);
     MINE = null; OPEN = car(n);
     box.appendChild(el("div", "who", "빈자리"));
@@ -248,7 +246,7 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
     if (ST.closed[car(n)]) box.appendChild(el("p", null, car(n) + "호차는 폐쇄됐습니다. " + ST.closed[car(n)]));
     else if (was) box.appendChild(el("p", null, "이 자리의 승객은 내렸습니다."));
     else box.appendChild(el("p", null, "아무도 타지 않은 자리입니다."));
-    box.appendChild(el("p", "note", "1호 열차 예매는 끝났습니다. 다음 열차를 기다려 주세요."));
+    box.appendChild(el("p", "note", BOOK() ? "릴스 댓글에 호차 하나 또는 번호 하나를 남기면 자리를 받습니다." : "예매는 끝났습니다. 다음 열차를 기다려 주세요."));
     box.appendChild(boardBtn("릴스 보러 가기"));
     return box;
   }
@@ -281,7 +279,7 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
           box.appendChild(el("p", "note", "내린 승객도 댓글 미션에는 계속 참여할 수 있습니다."));
         } else {
           box.appendChild(el("p", null, "명단에 없는 아이디입니다."));
-          box.appendChild(el("p", "note", "1호 열차 예매는 끝났습니다. 승객이 아니어도 릴스의 댓글 미션에는 참여할 수 있습니다."));
+          box.appendChild(el("p", "note", BOOK() ? "아직 자리가 없습니다. 릴스 댓글에 호차 하나 또는 번호 하나를 남기면 자리를 받습니다." : "예매는 끝났습니다. 승객이 아니어도 릴스의 댓글 미션에는 참여할 수 있습니다."));
         }
         box.appendChild(boardBtn(ST.notice && ST.notice.button || "릴스 보러 가기"));
       }
@@ -307,12 +305,12 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
       var cntBox = el("div", "cnt"); cntBox.appendChild(el("span", null, closed ? "—" : gone ? "폐쇄" : cnt + "명"));
       row.appendChild(cntBox);
       row.setAttribute("aria-expanded", OPEN === c ? "true" : "false");
-      row.setAttribute("aria-label", c + "호차, " + (closed ? "일반 승차권으로 선택할 수 없는 좌석입니다" : gone ? "폐쇄된 호차" : cnt + "명 탑승"));
+      row.setAttribute("aria-label", c + "호차, " + (closed ? C4TXT() : gone ? "폐쇄된 호차" : cnt + "명 탑승"));
       row.addEventListener("click", function () { OPEN = OPEN === c ? null : c; drawCars(); });
       wrap.appendChild(row);
       if (OPEN === c) {
         var d = el("div", "detail");
-        if (closed) d.appendChild(el("div", "line", "일반 승차권으로 선택할 수 없는 좌석입니다."));
+        if (closed) d.appendChild(el("div", "line", C4TXT()));
         else if (gone) d.appendChild(el("div", "line", ST.closed[c]));
         else {
           var here = SEATS.filter(function (s) { return car(s.n) === c && inCar(s); });
@@ -335,8 +333,20 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
     READY = {}; COAL = {}; var coalAll = 0;
     (data.ready || []).forEach(function (id) { var k = String(id).toLowerCase(); READY[k] = (READY[k] || 0) + 1; });   /* 같은 아이디가 여러 번 = 출석한 날 수 */
     SEATS.forEach(function (s) { var r = READY[s.id.toLowerCase()] || 0; if (r) { COAL[car(s.n)] = (COAL[car(s.n)] || 0) + r; coalAll += r; } });
-    $("t-on").textContent = SEATS.length; $("t-cab").textContent = SEATS.filter(function (s) { return CAB[s.id.toLowerCase()]; }).length + " / " + ST.cabSize;
-    $("t-gone").textContent = Object.keys(ST.closed).length; $("t-off").textContent = Object.keys(ST.off).length;
+    $("series").textContent = "댓글열차" + (ST.train ? " · " + ST.train : ""); $("ep").textContent = "좌석 조회 · " + (BOOK() ? "예매 중" : "운행 중");
+    if (BOOK()) {
+      var fullCars = 0; for (var fc = 1; fc <= 10; fc++) if (SEATS.filter(function (s) { return car(s.n) === fc; }).length >= CAP) fullCars++;
+      $("l-on").textContent = "탑승"; $("t-on").textContent = SEATS.length + " / " + TOTAL; $("l-cab").textContent = "남은 자리"; $("t-cab").textContent = Math.max(0, TOTAL - SEATS.length);
+      $("l-gone").textContent = "만석 호차"; $("t-gone").textContent = fullCars; $("l-off").textContent = "모은 석탄"; $("t-off").textContent = coalAll;
+      $("carsub").textContent = "불 켜진 창문이 지금 타 있는 자리입니다. 호차마다 " + CAP + "명까지 탑니다.";
+    } else {
+      $("t-on").textContent = SEATS.length; $("t-cab").textContent = SEATS.filter(function (s) { return CAB[s.id.toLowerCase()]; }).length + " / " + ST.cabSize;
+      $("t-gone").textContent = Object.keys(ST.closed).length; $("t-off").textContent = Object.keys(ST.off).length;
+      $("carsub").textContent = "불 켜진 창문이 지금 타 있는 자리입니다. 빗금 친 호차는 두고 간 호차라 폐쇄됐습니다. 기관실로 옮긴 승객은 기관실에 표시합니다.";
+    }
+    var hl = $("howl"); hl.textContent = ""; (ST.history || []).forEach(function (t) { hl.appendChild(el("li", null, t)); }); $("howh").textContent = BOOK() ? "타는 방법" : "지금까지";
+    var hb = $("hall"); hb.textContent = ""; hb.hidden = !(ST.hall || []).length;
+    if (!hb.hidden) { hb.appendChild(el("h2", null, "명예의 전당")); ST.hall.forEach(function (x) { hb.appendChild(el("p", null, x.train + " 기관사 · @" + x.id)); }); }
     var cs = $("cabseats"); cs.textContent = ""; var inCab = SEATS.filter(function (s) { return CAB[s.id.toLowerCase()]; });
     inCab.sort(function (x, y) { return ST.cab.indexOf(x.id) - ST.cab.indexOf(y.id); });
     inCab.forEach(function (s) { cs.appendChild(el("div", s.n === MINE ? "me" : "in", "@" + s.id)); });
@@ -360,7 +370,7 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
   drawCars();
   function loadStage() {
     return fetch("stage.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) {
-      ["closed", "cab", "cabSize", "cabNote", "coalcar", "off", "notice"].forEach(function (k) { if (j && j[k] != null) ST[k] = j[k]; });
+      ["closed", "cab", "cabSize", "cabNote", "coalcar", "off", "notice", "train", "phase", "history", "hall", "car4"].forEach(function (k) { if (j && j[k] != null) ST[k] = j[k]; });
       CAB = {}; ST.cab.forEach(function (u) { CAB[String(u).toLowerCase()] = 1; }); CC = {}; ST.coalcar.forEach(function (u) { CC[String(u).toLowerCase()] = 1; });
     });
   }
