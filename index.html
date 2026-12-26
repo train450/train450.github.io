@@ -185,7 +185,7 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
 (function () {
   var CAP = 10, TOTAL = 90, PER = 50;   /* 첫 운행: 호차당 10명, 90석 */
   var SEATS = [], BY_N = {}, MINE = null, OPEN = null, C4 = 0;
-  var READY = {}, COAL = {}, REEL = "https://www.instagram.com/train_450/reels/";
+  var READY = {}, COAL = {}, BONUS = {}, REEL = "https://www.instagram.com/train_450/reels/";
   var ST = { closed: {}, cab: [], cabSize: 10, coalcar: [], off: {}, notice: null, train: "", phase: "running", history: [], hall: [], car4: "" }, CAB = {}, CC = {};   /* stage.json: 폐쇄 호차 · 기관실 · 석탄차 · 내린 승객 */
   function place(s) { var k = s.id.toLowerCase(); return CAB[k] ? "기관실" : CC[k] ? "석탄차" : car(s.n) + "호차"; }
   function inCar(s) { var k = s.id.toLowerCase(); return !CAB[k] && !CC[k]; }
@@ -226,6 +226,7 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
     var free = neighbors(s.n).filter(function (x) { return !x.id; });
 
     if (READY[s.id.toLowerCase()]) { var cc = el("span", "coal", "준비 완료 " + READY[s.id.toLowerCase()] + "일 · " + car(s.n) + "호차에 석탄 " + READY[s.id.toLowerCase()] + "개를 실었습니다"); box.appendChild(cc); }
+    if (BONUS[s.id.toLowerCase()]) box.appendChild(el("span", "coal", "1호 열차 승객 · 다시 타서 석탄 " + BONUS[s.id.toLowerCase()] + "개를 실었습니다"));
     box.appendChild(el("p", "note", car(s.n) + "호차에 실린 석탄 " + (COAL[car(s.n)] || 0) + "개"));
     box.appendChild(el("p", null, "아직 열차에 타 있습니다."));
     box.appendChild(boardBtn(ST.notice && ST.notice.button || "미션 확인하러 가기"));
@@ -332,7 +333,8 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
     if (/^https:\/\/www\.instagram\.com\/train_450\//.test(data.reel || "")) REEL = data.reel;
     READY = {}; COAL = {}; var coalAll = 0;
     (data.ready || []).forEach(function (id) { var k = String(id).toLowerCase(); READY[k] = (READY[k] || 0) + 1; });   /* 같은 아이디가 여러 번 = 출석한 날 수 */
-    SEATS.forEach(function (s) { var r = READY[s.id.toLowerCase()] || 0; if (r) { COAL[car(s.n)] = (COAL[car(s.n)] || 0) + r; coalAll += r; } });
+    BONUS = {}; ((ST.bonus && ST.bonus.ids) || []).forEach(function (id) { BONUS[String(id).toLowerCase()] = +ST.bonus.coal || 0; });   /* 1호 열차 승객 재탑승 석탄 */
+    SEATS.forEach(function (s) { var r = (READY[s.id.toLowerCase()] || 0) + (BONUS[s.id.toLowerCase()] || 0); if (r) { COAL[car(s.n)] = (COAL[car(s.n)] || 0) + r; coalAll += r; } });
     $("series").textContent = "댓글열차" + (ST.train ? " · " + ST.train : ""); $("ep").textContent = "좌석 조회 · " + (BOOK() ? "예매 중" : "운행 중");
     if (BOOK()) {
       var fullCars = 0; for (var fc = 1; fc <= 10; fc++) if (SEATS.filter(function (s) { return car(s.n) === fc; }).length >= CAP) fullCars++;
@@ -370,7 +372,7 @@ a.insta { display: inline-block; align-self: flex-start; background: var(--signa
   drawCars();
   function loadStage() {
     return fetch("stage.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) {
-      ["closed", "cab", "cabSize", "cabNote", "coalcar", "off", "notice", "train", "phase", "history", "hall", "car4"].forEach(function (k) { if (j && j[k] != null) ST[k] = j[k]; });
+      ["closed", "cab", "cabSize", "cabNote", "coalcar", "off", "notice", "train", "phase", "history", "hall", "car4", "bonus"].forEach(function (k) { if (j && j[k] != null) ST[k] = j[k]; });
       if (j && +j.cap > 0) { CAP = +j.cap; TOTAL = CAP * 9; }
       CAB = {}; ST.cab.forEach(function (u) { CAB[String(u).toLowerCase()] = 1; }); CC = {}; ST.coalcar.forEach(function (u) { CC[String(u).toLowerCase()] = 1; });
     });
